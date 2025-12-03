@@ -1,0 +1,93 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card shadow">
+      <div class="card-body p-4">
+        <h1 class="card-title text-center h3 mb-4">Create Your Account</h1>
+        
+        <% if (validationErrors.length > 0) { %>
+          <div class="alert alert-danger">
+            <% validationErrors.forEach(err => { %>
+              <p class="mb-1"><i class="bi bi-exclamation-triangle"></i> <%= err.msg %></p>
+            <% }); %>
+          </div>
+        <% } %>
+        
+        <form action="/signup" method="POST">
+          <div class="mb-3">
+            <label for="first_name" class="form-label">First Name</label>
+            <input 
+              type="text" 
+              class="form-control"
+              id="first_name" 
+              name="first_name" 
+              value="<%= inputData.first_name || '' %>" 
+              required 
+              autocomplete="given-name"
+            >
+          </div>
+          
+          <div class="mb-3">
+            <label for="last_name" class="form-label">Last Name</label>
+            <input 
+              type="text" 
+              class="form-control"
+              id="last_name" 
+              name="last_name" 
+              value="<%= inputData.last_name || '' %>" 
+              required 
+              autocomplete="family-name"
+            >
+          </div>
+          
+          <div class="mb-3">
+            <label for="email" class="form-label">Email Address</label>
+            <input 
+              type="email" 
+              class="form-control"
+              id="email" 
+              name="email" 
+              value="<%= inputData.email || '' %>" 
+              required 
+              autocomplete="email"
+            >
+          </div>
+          
+          <div class="mb-3">
+            <label for="password" class="form-label">Password (min 6 characters)</label>
+            <input 
+              type="password" 
+              class="form-control"
+              id="password" 
+              name="password" 
+              required 
+              minlength="6"
+              autocomplete="new-password"
+            >
+          </div>
+          
+          <div class="mb-4">
+            <label for="confirm_password" class="form-label">Confirm Password</label>
+            <input 
+              type="password" 
+              class="form-control"
+              id="confirm_password" 
+              name="confirm_password" 
+              required
+              autocomplete="new-password"
+            >
+          </div>
+          
+          <button type="submit" class="btn btn-primary w-100 py-2">Create Account</button>
+        </form>
+        
+        <p class="text-center mt-4 mb-0 text-muted">
+          Already have an account? <a href="/login">Sign in here</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

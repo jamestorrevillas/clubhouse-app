@@ -1,0 +1,49 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-md-8 col-lg-6">
+    <div class="card shadow">
+      <div class="card-body p-4">
+        <h1 class="card-title text-center h3 mb-4"><i class="bi bi-pencil-square"></i> Write a Message</h1>
+        
+        <% if (validationErrors.length > 0) { %>
+          <div class="alert alert-danger">
+            <% validationErrors.forEach(err => { %>
+              <p class="mb-1"><i class="bi bi-exclamation-triangle"></i> <%= err.msg %></p>
+            <% }); %>
+          </div>
+        <% } %>
+        
+        <form action="/messages/new" method="POST">
+          <div class="mb-3">
+            <label for="title" class="form-label">Message Title</label>
+            <input 
+              type="text" 
+              class="form-control"
+              id="title" 
+              name="title" 
+              value="<%= inputData.title || '' %>" 
+              required
+              maxlength="255"
+            >
+          </div>
+          
+          <div class="mb-4">
+            <label for="text" class="form-label">Your Message</label>
+            <textarea 
+              class="form-control"
+              id="text" 
+              name="text" 
+              rows="6" 
+              required
+            ><%= inputData.text || '' %></textarea>
+          </div>
+          
+          <button type="submit" class="btn btn-primary w-100 py-2">Post Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

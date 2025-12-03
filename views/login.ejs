@@ -1,0 +1,53 @@
+<%- include('partials/header') %>
+
+<div class="row justify-content-center">
+  <div class="col-md-5 col-lg-4">
+    <div class="card shadow">
+      <div class="card-body p-4">
+        <h1 class="card-title text-center h3 mb-4">Sign In</h1>
+        
+        <% if (validationErrors.length > 0) { %>
+          <div class="alert alert-danger">
+            <% validationErrors.forEach(err => { %>
+              <p class="mb-1"><i class="bi bi-exclamation-triangle"></i> <%= err.msg %></p>
+            <% }); %>
+          </div>
+        <% } %>
+        
+        <form action="/login" method="POST">
+          <div class="mb-3">
+            <label for="email" class="form-label">Email Address</label>
+            <input 
+              type="email" 
+              class="form-control"
+              id="email" 
+              name="email" 
+              required 
+              autocomplete="email"
+            >
+          </div>
+          
+          <div class="mb-4">
+            <label for="password" class="form-label">Password</label>
+            <input 
+              type="password" 
+              class="form-control"
+              id="password" 
+              name="password" 
+              required
+              autocomplete="current-password"
+            >
+          </div>
+          
+          <button type="submit" class="btn btn-primary w-100 py-2">Sign In</button>
+        </form>
+        
+        <p class="text-center mt-4 mb-0 text-muted">
+          Don't have an account? <a href="/signup">Register here</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
